@@ -14,6 +14,6 @@ export const dummyData: Todo[] = [
     {
         id: 3,
         title: "Finish the tutorial app 😂",
-        completed: true,
+        completed: false,
     },
 ];
