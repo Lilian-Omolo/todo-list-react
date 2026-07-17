@@ -19,16 +19,24 @@ onDelete
         return a.completed ? 1: -1
     })
     return(
+        <>
         <div className="space-y-2">
-          {todos.map((todo) =>(
+          {todoSorted.map((todo) =>(
             <TodoItem 
             key={todo.id}
             todo={todo} 
             onCompletedChange={onCompletedChange}
+            onDelete={onDelete}
             />
-          ))}
+          ))} 
+          {todos.length === 0 && (
+            <p className="text-center text-sm text-gray-400">
+                No todos yet. Add a new one above.
+            </p>
+          )}
         </div>
-    )
+        </>
+    );
 }
 
 

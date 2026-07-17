@@ -1,37 +1,33 @@
-import { useState } from "react";
-import { dummyData } from "./data/todos";
 import AddToDoForm from "./components/AddToDoForm";
 import Todolist from "./components/TodoLists";
+import TodoSummary from "./components/TodoSummary";
+import useTodos from "./types/hooks/useTodos";
 
 function App() {
-  const [todos, setTodos] = useState(dummyData)
-
-  function setToDoCompleted(id:number,completed:boolean) {
-    setTodos((prevTodos) => 
-      prevTodos.map((todo) => (todo.id === id ? {...todo, completed} : todo))  
-    );
-  }
-
-  function addTodo(title:string) {
-    setTodos((prevTodos) => [
-      {
-        id: prevTodos.length +1,
-        title,
-        completed:false,
-      },
-      ...prevTodos  
-    ])
-
-  }
+  const {
+    todos,
+    addTodo,
+    setTodoCompleted ,
+    deleteTodo,
+    deleteAllCompletedTodos
+  } = useTodos()
 
   return (
-    <main className="py-10 bg-red-50 h-screen space-y-5">
+    <main className="py-10 bg-pink-100 h-screen space-y-5 overflow-y-auto">
       <h1 className="font-bold text-3xl text-center"> Your Todos </h1>
-      <div className="max-w-lg mx-auto bg-gray-40 rounded-md p-5 space-y-6">
+      <div className="max-w-lg mx-auto bg-gray-100 rounded-md p-5 space-y-6">
         <AddToDoForm onSubmit={addTodo}/>
-        <Todolist todos={todos} onCompletedChange={setToDoCompleted} />
+        <Todolist 
+        todos={todos} 
+        onCompletedChange={setTodoCompleted}
+        onDelete={deleteTodo}
+        />
         
       </div>
+      <TodoSummary 
+       todos = {todos}
+       deleteAllCompleted={deleteAllCompletedTodos}
+       />
     </main>
   );
 }

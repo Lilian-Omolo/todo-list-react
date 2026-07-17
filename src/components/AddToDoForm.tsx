@@ -15,10 +15,7 @@ export default function AddToDoForm({onSubmit}: AddToDoFormProps) {
 
         onSubmit(input);
         setInput("")
-         
-
      }
-
 
     return(
          <form className="flex" onSubmit={handleSubmit}>
